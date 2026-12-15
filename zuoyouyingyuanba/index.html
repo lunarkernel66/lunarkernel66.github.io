@@ -1,0 +1,716 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>左右影院_私人影院点播体验_沉浸式观影空间</title>
+<meta name="description" content="左右影院专注打造沉浸式点播观影空间，提供私人影厅、主题包间、家庭观影方案与会员服务，用优质影像与舒适体验陪伴每一次相聚时光。">
+<meta name="keywords" content="左右影院,私人影院,点播影院,主题影厅,沉浸式观影">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --brand:#1f3a5f;
+  --brand-2:#2e6f95;
+  --accent:#e8a33d;
+  --ink:#1b2430;
+  --muted:#5a6878;
+  --line:#dfe5ec;
+  --bg:#f4f7fa;
+  --card:#ffffff;
+  --radius:16px;
+  --shadow:0 10px 30px rgba(31,58,95,.10);
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block;}
+a{color:inherit;text-decoration:none;}
+h1,h2,h3{line-height:1.3;margin:0 0 .6em;}
+h1{font-size:clamp(1.7rem,4.2vw,2.7rem);letter-spacing:.02em;}
+h2{font-size:clamp(1.35rem,2.8vw,1.95rem);}
+h3{font-size:clamp(1.05rem,2vw,1.28rem);}
+p{margin:0 0 1em;}
+ul{padding-left:1.2em;}
+
+/* 头部 */
+.site-header{
+  position:sticky;top:0;z-index:80;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{
+  max-width:1180px;margin:0 auto;padding:.7rem 1.1rem;
+  display:flex;align-items:center;gap:1rem;
+}
+.logo{
+  font-size:1.25rem;font-weight:800;color:var(--brand);
+  letter-spacing:.08em;display:flex;align-items:center;gap:.5rem;
+}
+.logo::before{
+  content:"";width:1.5rem;height:1.5rem;border-radius:6px;
+  background:linear-gradient(135deg,var(--brand),var(--brand-2) 60%,var(--accent));
+  display:inline-block;
+}
+.logo small{display:block;font-size:.62rem;color:var(--muted);font-weight:400;letter-spacing:.12em;}
+.nav-toggle{
+  margin-left:auto;display:none;
+  background:var(--brand);color:#fff;border:0;border-radius:10px;
+  padding:.5rem .8rem;font-size:.92rem;cursor:pointer;
+}
+.nav-toggle:focus-visible{outline:3px solid var(--accent);outline-offset:2px;}
+.main-nav{margin-left:auto;}
+.main-nav ul{display:flex;gap:.3rem;list-style:none;margin:0;padding:0;flex-wrap:wrap;}
+.main-nav a{
+  display:block;padding:.45rem .7rem;border-radius:9px;
+  font-size:.92rem;color:var(--muted);transition:.22s;
+}
+.main-nav a:hover,.main-nav a:focus-visible{color:var(--brand);background:#eaf1f7;outline:none;}
+.main-nav a.active{color:#fff;background:var(--brand-2);}
+
+/* 英雄区 */
+.hero{
+  position:relative;color:#fff;overflow:hidden;
+  background:linear-gradient(120deg,#12263d 0%,#1f3a5f 45%,#2e6f95 100%);
+}
+.hero::after{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(circle at 78% 22%,rgba(232,163,61,.32),transparent 45%);
+  pointer-events:none;
+}
+.hero-inner{
+  max-width:1180px;margin:0 auto;padding:clamp(2.6rem,7vw,5rem) 1.1rem;
+  display:grid;grid-template-columns:1.05fr .95fr;gap:2rem;align-items:center;
+  position:relative;z-index:1;
+}
+.hero h1{color:#fff;}
+.hero h1 span{color:var(--accent);}
+.hero p{color:#d5e2ee;max-width:34em;}
+.hero-tags{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.2rem 0 1.6rem;padding:0;list-style:none;}
+.hero-tags li{
+  font-size:.82rem;padding:.3rem .8rem;border-radius:999px;
+  background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.24);
+}
+.btn-row{display:flex;flex-wrap:wrap;gap:.8rem;}
+.btn{
+  display:inline-block;padding:.72rem 1.5rem;border-radius:11px;
+  font-weight:600;font-size:.95rem;transition:.22s;cursor:pointer;border:0;
+}
+.btn-primary{background:var(--accent);color:#20160a;}
+.btn-primary:hover,.btn-primary:focus-visible{background:#f2b656;transform:translateY(-2px);outline:none;}
+.btn-ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5);}
+.btn-ghost:hover,.btn-ghost:focus-visible{background:rgba(255,255,255,.14);outline:none;}
+.hero-figure{
+  border-radius:22px;overflow:hidden;box-shadow:0 24px 50px rgba(0,0,0,.35);
+  border:1px solid rgba(255,255,255,.18);
+}
+.hero-figure img{aspect-ratio:4/3;object-fit:cover;width:100%;}
+
+/* 通用板块 */
+.section{max-width:1180px;margin:0 auto;padding:clamp(2.4rem,5vw,4rem) 1.1rem;}
+.section-head{max-width:44em;margin-bottom:1.8rem;}
+.eyebrow{
+  display:inline-block;font-size:.78rem;letter-spacing:.18em;
+  color:var(--brand-2);font-weight:700;margin-bottom:.4rem;
+}
+.lead{color:var(--muted);}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3rem;}
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:1.6rem;align-items:start;}
+
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;box-shadow:0 2px 10px rgba(31,58,95,.05);
+  transition:transform .25s ease,box-shadow .25s ease,border-color .25s;
+}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#c6d6e6;}
+.card:focus-within{border-color:var(--brand-2);}
+.card img{aspect-ratio:16/10;object-fit:cover;width:100%;}
+.card-body{padding:1.1rem 1.2rem 1.3rem;}
+.card-body h3{margin-bottom:.35rem;}
+.card-body p{color:var(--muted);font-size:.94rem;margin-bottom:.7rem;}
+.meta{font-size:.8rem;color:var(--brand-2);font-weight:600;letter-spacing:.04em;}
+
+/* 筛选 */
+.filters{display:flex;flex-wrap:wrap;gap:.55rem;margin-bottom:1.4rem;}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--muted);
+  padding:.42rem 1rem;border-radius:999px;font-size:.88rem;cursor:pointer;transition:.2s;
+}
+.chip:hover{border-color:var(--brand-2);color:var(--brand);}
+.chip[aria-pressed="true"]{background:var(--brand);color:#fff;border-color:var(--brand);}
+.chip:focus-visible{outline:3px solid var(--accent);outline-offset:2px;}
+
+/* 数据条 */
+.stats{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;
+  background:linear-gradient(120deg,#1f3a5f,#2e6f95);color:#fff;
+  border-radius:22px;padding:clamp(1.4rem,3vw,2.2rem) 1.2rem;
+}
+.stat{text-align:center;}
+.stat strong{display:block;font-size:clamp(1.4rem,3.4vw,2.1rem);color:var(--accent);line-height:1.2;}
+.stat span{font-size:.85rem;color:#d5e2ee;}
+
+/* 栏目列表 */
+.list-col{display:flex;flex-direction:column;gap:1rem;}
+.list-item{
+  background:#fff;border:1px solid var(--line);border-radius:14px;
+  padding:1rem 1.15rem;display:flex;gap:1rem;align-items:flex-start;transition:.22s;
+}
+.list-item:hover{box-shadow:var(--shadow);border-color:#c6d6e6;transform:translateY(-2px);}
+.list-item .num{
+  flex:0 0 auto;font-weight:800;color:var(--brand-2);font-size:1.05rem;
+  width:2rem;text-align:center;
+}
+.list-item h3{font-size:1.02rem;margin-bottom:.15rem;}
+.list-item p{font-size:.9rem;color:var(--muted);margin:0;}
+
+/* FAQ */
+.faq-item{border:1px solid var(--line);border-radius:13px;background:#fff;margin-bottom:.75rem;overflow:hidden;}
+.faq-q{
+  width:100%;text-align:left;background:none;border:0;cursor:pointer;
+  padding:1rem 1.1rem;font-size:1rem;font-weight:600;color:var(--ink);
+  display:flex;justify-content:space-between;gap:1rem;align-items:center;
+}
+.faq-q:hover{color:var(--brand-2);}
+.faq-q:focus-visible{outline:3px solid var(--accent);outline-offset:-3px;}
+.faq-q .ico{transition:.25s;color:var(--brand-2);font-size:1.2rem;}
+.faq-item.open .ico{transform:rotate(45deg);}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;}
+.faq-a p{padding:0 1.1rem 1rem;color:var(--muted);margin:0;font-size:.94rem;}
+
+/* 评论区 */
+.interact{
+  display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1rem;
+}
+.mini-btn{
+  border:1px solid var(--line);background:#fff;border-radius:999px;
+  padding:.4rem .95rem;font-size:.85rem;color:var(--muted);cursor:pointer;transition:.2s;
+  display:inline-flex;align-items:center;gap:.4rem;
+}
+.mini-btn:hover{border-color:var(--brand-2);color:var(--brand);}
+.mini-btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px;}
+.mini-btn.on{background:#eaf1f7;border-color:var(--brand-2);color:var(--brand);font-weight:600;}
+
+/* Toast */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,2rem);
+  background:#12263d;color:#fff;padding:.7rem 1.4rem;border-radius:999px;
+  font-size:.9rem;opacity:0;pointer-events:none;transition:.3s;z-index:200;
+  box-shadow:0 10px 30px rgba(0,0,0,.3);
+}
+.toast.show{opacity:1;transform:translate(-50%,0);}
+
+/* 页脚 */
+.site-footer{background:#12263d;color:#c9d7e4;margin-top:2rem;}
+.footer-inner{
+  max-width:1180px;margin:0 auto;padding:clamp(2rem,4vw,3rem) 1.1rem 1.4rem;
+  display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2rem;
+}
+.site-footer h3{color:#fff;font-size:1rem;margin-bottom:.7rem;}
+.site-footer p,.site-footer li{font-size:.88rem;color:#a9bccd;}
+.site-footer ul{list-style:none;padding:0;margin:0;}
+.site-footer li{margin-bottom:.4rem;}
+.site-footer a:hover{color:var(--accent);}
+.copyright{
+  border-top:1px solid rgba(255,255,255,.12);
+  padding:1rem 1.1rem;text-align:center;font-size:.82rem;color:#8ba0b3;
+}
+.copyright span{color:var(--accent);}
+
+/* 回到顶部 */
+#toTop{
+  position:fixed;right:1.1rem;bottom:1.3rem;z-index:150;
+  width:2.9rem;height:2.9rem;border-radius:50%;
+  background:var(--brand);color:#fff;border:0;cursor:pointer;
+  font-size:1.2rem;display:none;align-items:center;justify-content:center;
+  box-shadow:0 8px 22px rgba(31,58,95,.35);transition:.2s;
+}
+#toTop:hover{background:var(--brand-2);transform:translateY(-3px);}
+#toTop.show{display:flex;}
+
+/* 响应式 */
+@media (max-width:1024px){
+  .hero-inner{grid-template-columns:1fr;gap:1.6rem;}
+  .grid-3{grid-template-columns:repeat(2,1fr);}
+  .footer-inner{grid-template-columns:1fr 1fr;}
+  .stats{grid-template-columns:repeat(2,1fr);}
+}
+@media (max-width:768px){
+  .nav-toggle{display:inline-block;}
+  .main-nav{
+    position:absolute;left:0;right:0;top:100%;
+    background:#fff;border-bottom:1px solid var(--line);
+    max-height:0;overflow:hidden;transition:max-height .3s ease;
+    margin-left:0;box-shadow:0 12px 24px rgba(31,58,95,.08);
+  }
+  .main-nav.open{max-height:70vh;overflow:auto;}
+  .main-nav ul{flex-direction:column;padding:.6rem;gap:.15rem;}
+  .main-nav a{padding:.7rem .9rem;}
+  .grid-3,.grid-2{grid-template-columns:1fr;}
+  .footer-inner{grid-template-columns:1fr;}
+  .stats{grid-template-columns:1fr 1fr;gap:.8rem;}
+  .header-inner{padding:.6rem .9rem;}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important;}
+  html{scroll-behavior:auto;}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="logo" href="#top" aria-label="左右影院首页">
+      <span>左右影院<small>ZUOYOU CINEMA</small></span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">菜单</button>
+    <nav class="main-nav" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#top" class="active">首页</a></li>
+        <li><a href="#spaces">点播空间</a></li>
+        <li><a href="#services">观影服务</a></li>
+        <li><a href="#stories">影迷故事</a></li>
+        <li><a href="#guide">观影指南</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- 英雄区 -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-inner">
+      <div>
+        <h1 id="hero-title">左右影院，把每一场观影都变成<span>共同的记忆</span></h1>
+        <p>从私人点播包间到家庭观影方案，左右影院用舒适的座椅、稳定清晰的画面与贴心服务，让相聚的时光有故事可讲。无论两人包场、朋友聚会，还是亲子共看，都可以在这里找到属于自己的观影节奏。</p>
+        <ul class="hero-tags">
+          <li>私人点播</li>
+          <li>主题影厅</li>
+          <li>家庭观影</li>
+          <li>会员专享</li>
+        </ul>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="#spaces">浏览影厅</a>
+          <a class="btn btn-ghost" href="#guide">了解预约流程</a>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=1000&q=70" alt="左右影院私人影厅内的舒适沙发与银幕观影环境" loading="eager" width="1000" height="750">
+      </figure>
+    </div>
+  </section>
+
+  <!-- 数据条 -->
+  <section class="section" aria-label="左右影院服务概况">
+    <div class="stats">
+      <div class="stat"><strong>36</strong><span>主题点播影厅</span></div>
+      <div class="stat"><strong>12万+</strong><span>累计观影人次</span></div>
+      <div class="stat"><strong>98%</strong><span>会员满意度反馈</span></div>
+      <div class="stat"><strong>24h</strong><span>在线预约响应</span></div>
+    </div>
+  </section>
+
+  <!-- 点播空间 -->
+  <section class="section" id="spaces" aria-labelledby="spaces-title">
+    <div class="section-head">
+      <span class="eyebrow">SPACE / 点播空间</span>
+      <h2 id="spaces-title">不同人数，不同心情，总有一间合适的影厅</h2>
+      <p class="lead">左右影院将影厅划分为双人、家庭与聚会三类空间，屏幕尺寸、音响配置与座位布局按场景定制。你可以按人数与偏好快速筛选，找到符合当下心情的那一间。</p>
+    </div>
+
+    <div class="filters" role="group" aria-label="影厅类型筛选">
+      <button class="chip" data-filter="all" aria-pressed="true">全部影厅</button>
+      <button class="chip" data-filter="couple" aria-pressed="false">双人包间</button>
+      <button class="chip" data-filter="family" aria-pressed="false">家庭影厅</button>
+      <button class="chip" data-filter="party" aria-pressed="false">朋友聚会</button>
+    </div>
+
+    <div class="grid-3" id="spaceGrid">
+      <article class="card" data-cat="couple">
+        <img src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=800&q=70" alt="左右影院双人包间的并排沙发与柔和灯光" loading="lazy" width="800" height="500">
+        <div class="card-body">
+          <span class="meta">双人包间 · 约 15㎡</span>
+          <h3>微光双人厅</h3>
+          <p>并排式宽体沙发配独立小桌，适合两人安静看一部老片，灯光可调至柔光模式。</p>
+        </div>
+      </article>
+
+      <article class="card" data-cat="family">
+        <img src="https://images.unsplash.com/photo-1595769816263-9b910be24d5f?auto=format&fit=crop&w=800&q=70" alt="左右影院家庭影厅的多人座位与清晰银幕" loading="lazy" width="800" height="500">
+        <div class="card-body">
+          <span class="meta">家庭影厅 · 约 28㎡</span>
+          <h3>四季家庭厅</h3>
+          <p>阶梯式座椅搭配儿童坐垫，适合亲子共看动画与自然纪录片，音量可单独调低。</p>
+        </div>
+      </article>
+
+      <article class="card" data-cat="party">
+        <img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=800&q=70" alt="左右影院朋友聚会影厅的宽敞观影区与环绕音箱" loading="lazy" width="800" height="500">
+        <div class="card-body">
+          <span class="meta">朋友聚会 · 约 45㎡</span>
+          <h3>环响聚会厅</h3>
+          <p>环绕声系统与可移动座椅，适合生日观影、球队观赛和小型主题放映会。</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 观影服务 -->
+  <section class="section" id="services" aria-labelledby="services-title">
+    <div class="section-head">
+      <span class="eyebrow">SERVICE / 观影服务</span>
+      <h2 id="services-title">把细节做好，观影才真正放松</h2>
+      <p class="lead">左右影院认为，好的观影体验来自看不见的准备工作：提前调好的画面、安静的走廊、可随时响应的服务铃。以下四件事，是我们在每一场放映前都会确认的。</p>
+    </div>
+
+    <div class="grid-2">
+      <div class="list-col">
+        <div class="list-item">
+          <div class="num">01</div>
+          <div>
+            <h3>画面与声音的预调校</h3>
+            <p>每场放映前工作人员会检查投影亮度、色彩与音响平衡，避免临时调校打断观影。</p>
+          </div>
+        </div>
+        <div class="list-item">
+          <div class="num">02</div>
+          <div>
+            <h3>点播片库的持续更新</h3>
+            <p>片库每周更新，涵盖经典修复、家庭动画、自然纪录与热门新片，支持按类型与年份筛选。</p>
+          </div>
+        </div>
+        <div class="list-item">
+          <div class="num">03</div>
+          <div>
+            <h3>安静空间与轻服务</h3>
+            <p>影厅之间做隔音处理，走廊提示轻声通行；需要加饮或调整温度时可使用服务铃。</p>
+          </div>
+        </div>
+        <div class="list-item">
+          <div class="num">04</div>
+          <div>
+            <h3>会员记录与偏好保留</h3>
+            <p>会员的观影偏好、常坐位置与常点饮品会被记录，下次预约时可直接沿用。</p>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <img src="https://images.unsplash.com/photo-1574267432553-4b4628081c31?auto=format&fit=crop&w=900&q=70" alt="左右影院放映前调校投影与音响设备的工作场景" loading="lazy" style="border-radius:18px;aspect-ratio:5/4;object-fit:cover;box-shadow:var(--shadow);" width="900" height="720">
+        <p style="margin-top:1rem;color:var(--muted);font-size:.94rem;">左右影院的放映准备工作由固定班次负责，同一间影厅的调校参数会记录存档，减少每次放映的差异感。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 影迷故事 -->
+  <section class="section" id="stories" aria-labelledby="stories-title">
+    <div class="section-head">
+      <span class="eyebrow">STORIES / 影迷故事</span>
+      <h2 id="stories-title">那些在左右影院发生的小事</h2>
+      <p class="lead">观影之外，左右影院更像一个记录相聚的场所。这里收录了几位影迷分享的片段，也欢迎你留下自己的故事。</p>
+    </div>
+
+    <div class="grid-3">
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=800&q=70" alt="影迷在左右影院看完电影后交流观后感" loading="lazy" width="800" height="500">
+        <div class="card-body">
+          <span class="meta">影迷故事 · 双人厅</span>
+          <h3>每周三的固定场次</h3>
+          <p>“我们把周三定成两个人的电影日，一年下来看了四十多部片子，座位一直没换过。”</p>
+          <div class="interact">
+            <button class="mini-btn like-btn" data-count="42">♡ <span>42</span></button>
+            <button class="mini-btn save-btn">☆ 收藏</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1440404653325-ab127d49abc1?auto=format&fit=crop&w=800&q=70" alt="一家人在左右影院家庭厅一起观看动画电影" loading="lazy" width="800" height="500">
+        <div class="card-body">
+          <span class="meta">影迷故事 · 家庭厅</span>
+          <h3>孩子第一次安静看完一部片</h3>
+          <p>“家庭厅的音量可以调低，坐垫也够软，孩子第一次完整看完一部动画，全程没有分心。”</p>
+          <div class="interact">
+            <button class="mini-btn like-btn" data-count="67">♡ <span>67</span></button>
+            <button class="mini-btn save-btn">☆ 收藏</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1524985069026-dd778a71c7b4?auto=format&fit=crop&w=800&q=70" alt="朋友在左右影院聚会厅举办小型主题放映" loading="lazy" width="800" height="500">
+        <div class="card-body">
+          <span class="meta">影迷故事 · 聚会厅</span>
+          <h3>一场只有十二个人的放映会</h3>
+          <p>“朋友生日那天包下聚会厅，放的是他最喜欢的老电影，散场后大家还在讨论结尾。”</p>
+          <div class="interact">
+            <button class="mini-btn like-btn" data-count="53">♡ <span>53</span></button>
+            <button class="mini-btn save-btn">☆ 收藏</button>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div class="interact" style="margin-top:1.6rem;">
+      <button class="mini-btn" id="copyLink">🔗 复制本页链接</button>
+      <button class="mini-btn" id="shareBtn">📤 分享给朋友</button>
+    </div>
+  </section>
+
+  <!-- 观影指南 -->
+  <section class="section" id="guide" aria-labelledby="guide-title">
+    <div class="section-head">
+      <span class="eyebrow">GUIDE / 观影指南</span>
+      <h2 id="guide-title">第一次来左右影院，可以这样开始</h2>
+      <p class="lead">从选择影厅到散场离店，左右影院把流程拆成清晰的几步，提前了解可以减少现场等待。</p>
+    </div>
+
+    <div class="grid-2">
+      <div>
+        <h3>预约与到店</h3>
+        <p>建议提前一天在线选择影厅与时段，节假日与周末晚场较为紧张。到店后在前台核对预约信息，工作人员会引导至对应影厅，并说明灯光、音量与服务铃的使用方式。</p>
+        <h3>选片与播放</h3>
+        <p>片库可按类型、年份与时长筛选，支持中途暂停与续播。若不确定看什么，可以向工作人员说明人数与偏好，他们会给出两三部合适的推荐。</p>
+      </div>
+      <div>
+        <h3>观影中的小提示</h3>
+        <p>影厅内提供毛毯与饮用水，需要时可使用服务铃。带儿童观影建议选择家庭厅并调低音量；朋友聚会如需延长时段，可提前与前台确认后续场次是否空闲。</p>
+        <h3>散场与反馈</h3>
+        <p>散场前五分钟会有柔光提示，方便整理随身物品。离店后可通过会员中心提交观影反馈，涉及设备、温度或服务的建议都会进入当周的复盘记录。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="faq" aria-labelledby="faq-title">
+    <div class="section-head">
+      <span class="eyebrow">FAQ / 常见问题</span>
+      <h2 id="faq-title">关于左右影院的常见疑问</h2>
+    </div>
+
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">左右影院需要提前预约吗？<span class="ico">＋</span></button>
+        <div class="faq-a"><p>建议提前预约，尤其是周末与节假日。工作日下午通常可以直接到店，但热门主题影厅仍可能已被预订，提前在线确认更稳妥。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">可以自带食物和饮品吗？<span class="ico">＋</span></button>
+        <div class="faq-a"><p>可以携带封装完好的零食与非酒精饮品，气味较重的食物建议不要带入影厅。影厅内也提供简饮与小食，可在预约时一并选择。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">片库多久更新一次？<span class="ico">＋</span></button>
+        <div class="faq-a"><p>片库每周更新一次，涵盖经典修复、家庭动画、自然纪录与近期热门影片。会员可在会员中心查看本周新增片单。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">会员有哪些权益？<span class="ico">＋</span></button>
+        <div class="faq-a"><p>会员可享受优先预约、偏好记录、生日场次礼遇与不定期主题放映邀请。具体权益以会员中心页面展示为准。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">可以举办小型包场活动吗？<span class="ico">＋</span></button>
+        <div class="faq-a"><p>可以。聚会厅支持生日观影、球队观赛与小型主题放映，需提前沟通人数、时段与设备需求，工作人员会给出对应的布置方案。</p></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <h3>左右影院</h3>
+      <p>左右影院专注沉浸式点播观影空间，提供双人包间、家庭影厅与朋友聚会厅，用细致的服务陪伴每一次相聚。</p>
+      <p style="margin-top:.6rem;">营业时间：每日 10:00 — 24:00</p>
+    </div>
+    <div>
+      <h3>快速导航</h3>
+      <ul>
+        <li><a href="#spaces">点播空间</a></li>
+        <li><a href="#services">观影服务</a></li>
+        <li><a href="#stories">影迷故事</a></li>
+        <li><a href="#guide">观影指南</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>联系与关注</h3>
+      <ul>
+        <li>预约咨询：400-800-2026</li>
+        <li>会员服务：member@zuoyou-cinema.cn</li>
+        <li>团体包场：event@zuoyou-cinema.cn</li>
+      </ul>
+    </div>
+  </div>
+  <div class="copyright">© 2026 <span>左右影院</span> · 保留所有权利 · 沉浸式点播观影空间</div>
+</footer>
+
+<button id="toTop" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.textContent = open ? '收起' : '菜单';
+  });
+  mainNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 768){
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+      navToggle.textContent = '菜单';
+    }
+  });
+
+  /* 影厅筛选 */
+  var chips = document.querySelectorAll('.chip');
+  var cards = document.querySelectorAll('#spaceGrid .card');
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.setAttribute('aria-pressed','false'); });
+      chip.setAttribute('aria-pressed','true');
+      var f = chip.getAttribute('data-filter');
+      cards.forEach(function(card){
+        var show = (f === 'all' || card.getAttribute('data-cat') === f);
+        card.style.display = show ? '' : 'none';
+      });
+    });
+  });
+
+  /* 点赞 */
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var span = btn.querySelector('span');
+      var base = parseInt(btn.getAttribute('data-count'), 10);
+      var liked = btn.classList.toggle('on');
+      var n = liked ? base + 1 : base;
+      span.textContent = n;
+      btn.innerHTML = (liked ? '♥' : '♡') + ' <span>' + n + '</span>';
+      if(liked){ btn.classList.add('on'); }
+      toast(liked ? '已点赞，谢谢喜欢' : '已取消点赞');
+    });
+  });
+
+  /* 收藏 */
+  document.querySelectorAll('.save-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var on = btn.classList.toggle('on');
+      btn.textContent = on ? '★ 已收藏' : '☆ 收藏';
+      toast(on ? '已收藏这篇故事' : '已取消收藏');
+    });
+  });
+
+  /* 复制链接 */
+  var copyLink = document.getElementById('copyLink');
+  copyLink.addEventListener('click', function(){
+    var url = window.location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        toast('链接已复制，可以分享给朋友了');
+      }).catch(function(){
+        toast('复制失败，请手动复制地址栏链接');
+      });
+    }else{
+      toast('请手动复制地址栏链接');
+    }
+  });
+
+  /* 分享提示 */
+  var shareBtn = document.getElementById('shareBtn');
+  shareBtn.addEventListener('click', function(){
+    if(navigator.share){
+      navigator.share({title:document.title, url:window.location.href}).catch(function(){});
+    }else{
+      toast('可复制链接后分享到聊天或社交平台');
+    }
+  });
+
+  /* FAQ 折叠 */
+  document.querySelectorAll('.faq-q').forEach(function(q){
+    q.addEventListener('click', function(){
+      var item = q.parentElement;
+      var ans = item.querySelector('.faq-a');
+      var open = item.classList.toggle('open');
+      q.setAttribute('aria-expanded', open ? 'true' : 'false');
+      ans.style.maxHeight = open ? ans.scrollHeight + 'px' : '0px';
+    });
+  });
+
+  /* Toast */
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){
+      toastEl.classList.remove('show');
+    }, 2200);
+  }
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 420){ toTop.classList.add('show'); }
+    else{ toTop.classList.remove('show'); }
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* 导航高亮 */
+  var sections = document.querySelectorAll('main section[id]');
+  var navLinks = document.querySelectorAll('.main-nav a');
+  window.addEventListener('scroll', function(){
+    var pos = window.scrollY + 120;
+    var current = 'top';
+    sections.forEach(function(s){
+      if(s.offsetTop <= pos){ current = s.id; }
+    });
+    navLinks.forEach(function(a){
+      a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+    });
+  }, {passive:true});
+
+  /* JSON-LD 结构化数据 */
+  var ld = {
+    "@context":"https://schema.org",
+    "@type":"LocalBusiness",
+    "name":"左右影院",
+    "description":"左右影院专注沉浸式点播观影空间，提供双人包间、家庭影厅与朋友聚会厅。",
+    "url":"https://www.zuoyou-cinema.cn/",
+    "telephone":"+86-400-800-2026",
+    "email":"member@zuoyou-cinema.cn",
+    "openingHours":"Mo-Su 10:00-24:00",
+    "image":"https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=1000&q=70",
+    "priceRange":"¥¥",
+    "sameAs":["https://www.zuoyou-cinema.cn/"],
+    "makesOffer":[
+      {"@type":"Offer","name":"双人点播包间"},
+      {"@type":"Offer","name":"家庭观影影厅"},
+      {"@type":"Offer","name":"朋友聚会影厅"}
+    ]
+  };
+  var script = document.createElement('script');
+  script.type = 'application/ld+json';
+  script.text = JSON.stringify(ld);
+  document.head.appendChild(script);
+})();
+</script>
+</body>
+</html>
